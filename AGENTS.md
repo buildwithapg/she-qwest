@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start routes and TanStack Query for the web game; keep room UI separate from game data helpers to preserve SSR boundaries.
+- Game authority lives in token-verifying PostgreSQL RPCs: private room ownership and participant credentials are not table-readable, while the nonpersonal clock table powers realtime updates.
+- Browser storage holds only issued reconnect credentials; participants, answers, clock state, and XP persist in Lovable Cloud.
